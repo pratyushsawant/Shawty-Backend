@@ -30,10 +30,12 @@ def create_quiz_reel(topic, questions, think_time=5):
         audio_clips = []
         
         current_time = 0
-        # Load timer sound
-        current_app.logger.info(f"Timer sound path: {current_app.config['TIMER_SOUND_PATH']}")
+        # Load timer sound (optional)
+        current_app.logger.info(f"Timer sound path: {current_app.config.get('TIMER_SOUND_PATH')}")
         current_app.logger.info(f"Output folder: {current_app.config['OUTPUT_FOLDER']}")
-        timer_sound = AudioFileClip(current_app.config['TIMER_SOUND_PATH']).subclip(0, think_time)
+        timer_sound = None
+        if current_app.config.get('TIMER_SOUND_PATH') and os.path.exists(current_app.config['TIMER_SOUND_PATH']):
+            timer_sound = AudioFileClip(current_app.config['TIMER_SOUND_PATH']).subclip(0, think_time)
 
         for i, q in enumerate(questions):
             question_start_time = current_time
@@ -66,7 +68,8 @@ def create_quiz_reel(topic, questions, think_time=5):
                 current_time += option_duration
             
             # Think time
-            audio_clips.append(timer_sound.set_start(current_time))
+            if timer_sound:
+                audio_clips.append(timer_sound.set_start(current_time))
             think_time_end = current_time + think_time
             current_time = think_time_end
             

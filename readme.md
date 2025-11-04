@@ -73,15 +73,43 @@ Before you begin, ensure you have the following installed:
 
 ## Running the Application
 
-### Backend
+### Quick Start (Recommended)
+
+The easiest way to run the application is using the master startup script that automatically handles dependency installation and runs both backend and frontend:
+
+**On macOS/Linux:**
+```bash
+./start.sh
+```
+
+**On Windows:**
+```cmd
+start.bat
+```
+
+The script will:
+- Check for Python and Node.js installation
+- Create Python virtual environment if it doesn't exist
+- Install/update backend dependencies only if needed
+- Install/update frontend dependencies only if needed
+- Start both backend and frontend servers
+- Display logs location and access URLs
+
+Press `Ctrl+C` to stop all services (or close the terminal windows on Windows).
+
+### Manual Setup
+
+If you prefer to run the services manually:
+
+#### Backend
 
 1. From the backend directory, run:
    ```
    flask run
    ```
-   The backend will start running on `http://localhost:5000`
+   The backend will start running on `http://localhost:5000` (or use `FLASK_RUN_PORT=5001 flask run` if port 5000 is in use)
 
-### Frontend
+#### Frontend
 
 1. From the frontend directory, run:
    ```

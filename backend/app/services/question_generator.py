@@ -4,7 +4,7 @@ from flask import current_app
 
 def generate_questions(topic, num_questions=5):
     genai.configure(api_key=current_app.config['GEMINI_API_KEY'])
-    model = genai.GenerativeModel(model_name="gemini-2.5-pro")
+    model = genai.GenerativeModel(model_name="gemini-2.5-flash")
     
     prompt = f"Generate {num_questions} quiz questions about {topic} in JSON format. Each question should have 'question', 'options' (an array of 4 choices), and 'correct_answer' fields."
     current_app.logger.info(f"Prompt sent to model: {prompt}")
